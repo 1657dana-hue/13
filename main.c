@@ -4,28 +4,30 @@
 
 struct Book {
     int number;
-    char title[20];
+    char title[10];
+
 };
 
-int main(void) {
-    struct Book *p;
+void main(void){
+    int i;
+    struct Book **bookshelf;
+    bookshelf = (struct Book **)malloc(3 * sizeof(struct Book *));
 
-    p = (struct Book *)malloc(2 * sizeof(struct Book));
+    for (i = 0; i < 3; i++)
+        bookshelf[i] = (struct Book *)malloc(10 * sizeof(struct Book));
+    bookshelf[1][3].number = 5;
+    strcpy(bookshelf[1][3].title, "C++ Programming");
+    (bookshelf[2]+4)->number = 3;
+    strcpy((bookshelf[2]+4)->title, "Communications Theory");
 
-    if (p == NULL) {
-        printf("메모리 할당 오류\n");
-        return 1;
-    }
+   
+    printf("book (1,3) : %i, %s\n", (bookshelf[1]+3)->number, (bookshelf[1]+3)->title);
 
-    p->number = 1;
-    strcpy(p->title, "C Programming");
+    printf("book (2,4) : %i, %s\n", bookshelf[2][4].number, bookshelf[2][4].title);
 
-    (p+1)->number = 2;
-    strcpy((p+1)->title, "Electronics");
+    for (i = 0; i < 3; i++)
+    free(bookshelf[i]);
 
-    printf("%d, %s\n", p->number, p->title);
-    printf("%d, %s\n", (p+1)->number, (p+1)->title);
+    free(bookshelf);
 
-    free(p);
-    return 0;
 }
